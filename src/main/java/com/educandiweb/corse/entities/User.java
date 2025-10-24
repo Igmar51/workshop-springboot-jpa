@@ -3,27 +3,39 @@ package com.educandiweb.corse.entities;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+
+@Entity
+@Table(name ="tb_user")
 public class User implements Serializable {
 
     
 	private static final long serialVersionUID = 1L;
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	 private Long id;
      private String name;
      private String email;
      private String phone;
-     private String passwod;
+     private String password;
      
      public User() {
     	 
      }
 
-	 public User(Long id, String name, String email, String phone, String passwod) {
+	 public User(Long id, String name, String email, String phone, String password) {
 		super();
 		this.id = id;
 		this.name = name;
 		this.email = email;
 		this.phone = phone;
-		this.passwod = passwod;
+		this.password = password;
 	 }
 
 	 public Long getId() {
@@ -58,17 +70,17 @@ public class User implements Serializable {
 		 this.phone = phone;
 	 }
 
-	 public String getPasswod() {
-		 return passwod;
+	 public String getPassword() {
+		 return password;
 	 }
 
-	 public void setPasswod(String passwod) {
-		 this.passwod = passwod;
+	 public void setPasswod(String password) {
+		 this.password = password;
 	 }
 
 	 @Override
 	 public int hashCode() {
-		return Objects.hash(email, id, name, passwod, phone);
+		return Objects.hash(email, id, name, password, phone);
 	 }
 
 	 @Override
@@ -81,7 +93,7 @@ public class User implements Serializable {
 			return false;
 		User other = (User) obj;
 		return Objects.equals(email, other.email) && Objects.equals(id, other.id) && Objects.equals(name, other.name)
-				&& Objects.equals(passwod, other.passwod) && Objects.equals(phone, other.phone);
+				&& Objects.equals(password, other.password) && Objects.equals(phone, other.phone);
 	 }
      
      
